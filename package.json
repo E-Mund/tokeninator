@@ -1,0 +1,114 @@
+{
+  "name": "tokeninator",
+  "displayName": "Tokeninator",
+  "description": "Optimizes your prompts before they hit the model — fewer tokens in, better output back.",
+  "version": "0.1.0",
+  "publisher": "e-mund",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/E-Mund/tokeninator"
+  },
+  "private": true,
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "tokeninator.chat",
+        "fullName": "Tokeninator",
+        "name": "tok",
+        "description": "Your prompt, optimized before it hits the model",
+        "isSticky": true,
+        "commands": [
+          {
+            "name": "preview",
+            "description": "Show the optimized prompt without sending it"
+          },
+          {
+            "name": "stats",
+            "description": "Token savings totals"
+          },
+          {
+            "name": "demo",
+            "description": "Live presentation demo — run repeatedly to step through; add 'reset' to restart"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "tokeninator.openRepl",
+        "title": "Tokeninator: Open REPL Terminal"
+      },
+      {
+        "command": "tokeninator.exportSavings",
+        "title": "Tokeninator: Export Savings Report (SAVINGS.md)"
+      },
+      {
+        "command": "tokeninator.resetMetrics",
+        "title": "Tokeninator: Reset Metrics"
+      }
+    ],
+    "configuration": {
+      "title": "Tokeninator",
+      "properties": {
+        "tokeninator.context": {
+          "type": "string",
+          "default": "",
+          "editPresentation": "multilineText",
+          "description": "What you're working on. Prepended (optimized) to every @tok and REPL prompt. Set per-workspace for a per-project profile."
+        },
+        "tokeninator.format": {
+          "type": "string",
+          "default": "",
+          "editPresentation": "multilineText",
+          "description": "Optional output shape, e.g. \"fn(): title / small desc\". Treated as a literal spec — never reworded."
+        },
+        "tokeninator.concise": {
+          "type": "boolean",
+          "default": true,
+          "description": "Append a terse-output directive — output tokens are the expensive ones."
+        },
+        "tokeninator.stripComments": {
+          "type": "boolean",
+          "default": false,
+          "description": "Strip full-line comments from pasted code fences (shebangs and inline comments survive)."
+        },
+        "tokeninator.caveman": {
+          "type": "boolean",
+          "default": false,
+          "description": "Caveman mode: also drop articles (the/a/an) outside code — ~5–10% extra on prose. Off by default because the/a specificity occasionally matters."
+        },
+        "tokeninator.historyTurns": {
+          "type": "number",
+          "default": 8,
+          "description": "REPL sliding window: messages kept per request. Older turns are dropped (they re-bill input tokens every send)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node esbuild.test.js && node --test dist-test/*.test.js",
+    "demo": "node esbuild.test.js && node dist-test/demo.js",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.95.0",
+    "esbuild": "^0.21.5",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "gpt-tokenizer": "^2.8.1"
+  }
+}
